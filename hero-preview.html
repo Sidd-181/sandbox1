@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UGC Ads Landing — Cream Theme + Node Workflow</title>
+  <link rel="stylesheet" href="/hero-preview.css" />
+</head>
+<body>
+
+  <!-- ════════════════ SECTION 1 — HERO ════════════════ -->
+  <section>
+    <p class="eyebrow">Verified Community Reviews</p>
+    <h1>Real People.<br/>Real Results.</h1>
+    <p class="sub">Hover (or tab into) the card below — it fans into 5 stories, two peeling left, two peeling right.</p>
+
+    <div class="stack" id="stack" role="group" aria-label="Customer story cards, hover or focus to expand" aria-expanded="false" tabindex="0">
+      <button class="card" data-pos="-2" aria-label="Story: Daily Glow Serum">
+        <video src="https://assets.mixkit.co/videos/44541/44541-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="vignette"></div>
+        <div class="chip">@lex.glow</div>
+        <div class="label"><b>Daily Glow Serum</b>$48</div>
+      </button>
+      <button class="card" data-pos="-1" aria-label="Story: Hydro Boost Cream">
+        <video src="https://assets.mixkit.co/videos/809/809-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="vignette"></div>
+        <div class="chip">@mia_real</div>
+        <div class="label"><b>Hydro Boost Cream</b>$62</div>
+      </button>
+      <button class="card" data-pos="0" aria-label="Play featured story: Vitamin C Complex">
+        <video src="https://assets.mixkit.co/videos/805/805-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="vignette"></div>
+        <div class="chip">@sarah_fits</div>
+        <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="label"><b>Vitamin C Complex</b>$39</div>
+      </button>
+      <button class="card" data-pos="1" aria-label="Story: Night Repair Oil">
+        <video src="https://assets.mixkit.co/videos/50641/50641-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="vignette"></div>
+        <div class="chip">@mike.wellness</div>
+        <div class="label"><b>Night Repair Oil</b>$55</div>
+      </button>
+      <button class="card" data-pos="2" aria-label="Story: Peptide Eye Cream">
+        <video src="https://assets.mixkit.co/videos/49381/49381-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="vignette"></div>
+        <div class="chip">@jen_glowing</div>
+        <div class="label"><b>Peptide Eye Cream</b>$44</div>
+      </button>
+    </div>
+    <p class="hint">Hover or focus the card ↑</p>
+
+    <div class="scroll-cue">
+      Scroll to see it in ad form
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ════════════════ SECTION 2 — NODE WORKFLOW CANVAS ════════════════ -->
+  <section class="wf-section">
+    <div class="wf-panel">
+      <div class="wf-left">
+        <p class="eyebrow">New in Arcads,</p>
+        <h2>Create <em>Workflow.</em></h2>
+        <p>Bring all your tools and ad workflows into one infinite canvas to create, test and scale ads faster as a team.</p>
+        <button class="wf-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Create your workflow
+        </button>
+      </div>
+
+      <div class="wf-canvas" id="wfCanvas">
+        <div class="wf-zoom" id="wfZoom">
+          <div class="wf-drift">
+            <svg class="wf-svg" id="wfSvg"></svg>
+            <div class="wf-dots" id="wfDots"></div>
+            <div class="wf-nodes" id="wfNodes">
+
+              <!-- 1. Image — a UGC-style selfie video clip -->
+              <div class="wf-node media" id="n1" style="top:14%; left:4%; width:170px; height:250px;">
+                <span class="cap">Image</span>
+                <video src="https://assets.mixkit.co/videos/44541/44541-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+                <div class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5zM19 9a5 5 0 0 1 0 6"/></svg></div>
+              </div>
+
+              <!-- 2. Assistant — small sparkle tile, the "AI step" -->
+              <div class="wf-node assistant" id="n2" style="top:38%; left:38%;">
+                <span class="cap">Assistant</span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>
+              </div>
+
+              <!-- 3. Creation — the generated product render -->
+              <div class="wf-node creation" id="n3" style="top:56%; left:36%;">
+                <span class="cap">Creation</span>
+                <img src="https://images.unsplash.com/photo-1695634327065-e1b653a48566?w=300&h=380&fit=crop&auto=format" alt="" />
+              </div>
+
+              <!-- 4. Video generator — the finished ad output -->
+              <div class="wf-node media" id="n4" style="top:10%; left:76%; width:180px; height:260px;">
+                <span class="cap">Video generator</span>
+                <video src="https://assets.mixkit.co/videos/805/805-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
+                <div class="vol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5zM19 9a5 5 0 0 1 0 6"/></svg></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div><b>4.9★</b><span>Avg. Ad Rating</span></div>
+      <div><b>3.2×</b><span>Avg. CTR Lift</span></div>
+      <div><b>1,000+</b><span>AI Actors</span></div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SECTION 3 — UGC AD CARD CAROUSEL ════════════════
+       Implementation Plan (Option B), summarized:
+       - Data model: PRODUCT { id, product, caption, cta, video }
+       - Structure: .ugc-carousel (region) > prev/next buttons +
+         .ugc-viewport > ul.ugc-track (role="list") > li.ugc-card
+         (role="listitem"), each with a VideoPlayer (muted <video>)
+         and a mute toggle + CTA button.
+       - Motion: continuous rAF-driven translateX "drift", the list
+         rendered twice back-to-back for a seamless loop; hover/focus
+         pauses it; arrow keys / nav buttons ease to the next card.
+       - Perf: IntersectionObserver only plays a card's video while
+         it's within the viewport; everything else stays paused.
+       - A11y: region + roledescription, per-card aria-label with
+         position ("Ad 2 of 6: ..."), the duplicated second set is
+         aria-hidden so screen readers don't hear it twice, and the
+         whole thing responds to prefers-reduced-motion by disabling
+         the auto-drift (buttons/keys still work). -->
+  <section class="ugc-section">
+    <p class="eyebrow">Ads That Feel Real</p>
+    <h2>Ready-to-Run <em style="font-style:italic;font-family:Georgia,serif;">Ad Cards.</em></h2>
+    <p class="sub">The same clips your AI actors generate, dropped straight into a scrolling ad rail — pause it, scrub it, or just let it run.</p>
+
+    <div class="ugc-carousel" id="ugcCarousel" role="region" aria-roledescription="carousel" aria-label="UGC ad card carousel">
+      <button class="ugc-nav prev" id="ugcPrev" aria-label="Previous ad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="ugc-viewport">
+        <ul class="ugc-track" id="ugcTrack" role="list"></ul>
+      </div>
+      <button class="ugc-nav next" id="ugcNext" aria-label="Next ad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <p class="hint">← → to browse · hover to pause</p>
+  </section>
+
+  <!-- ════════════════ SECTION 4 — CLOSING CTA (Arcads-style) ════════════════ -->
+  <section class="cta">
+    <div class="cta-panel" id="ctaPanel">
+      <div class="collage">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=520&fit=crop&auto=format" alt="" />
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=520&fit=crop&auto=format" alt="" />
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=520&fit=crop&auto=format" alt="" />
+        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&h=520&fit=crop&auto=format" alt="" />
+        <img src="https://images.unsplash.com/photo-1542206395-9feb3edaa68d?w=400&h=520&fit=crop&auto=format" alt="" />
+      </div>
+      <div class="cta-copy">
+        <p class="eyebrow" style="margin-bottom:18px;">The Best AI UGC Library</p>
+        <h2>Ready to dominate <em>your category?</em></h2>
+        <p>1,000+ AI actors, ready to hold your product, wear your merch, and talk about your brand — no shoot required.</p>
+        <button class="cta-btn">Create Your AI Ad ✨</button>
+      </div>
+    </div>
+  </section>
+
+<script src="/hero-preview.js"></script>
+</body>
+</html>
