@@ -7,7 +7,7 @@ const STORY_CARDS = [
     handle: '@lex.glow',
     name: 'Daily Glow Serum',
     price: '$48',
-    video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+    video: 'https://assets.mixkit.co/videos/44541/44541-360.mp4',
     poster:
       'https://api.builder.io/api/v1/image/assets/TEMP/6500f36a0d7708579234c629ea9500d097a8dfe5?width=365',
   },
@@ -16,7 +16,7 @@ const STORY_CARDS = [
     handle: '@mia_real',
     name: 'Hydro Boost Cream',
     price: '$62',
-    video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+    video: 'https://assets.mixkit.co/videos/809/809-360.mp4',
     poster:
       'https://api.builder.io/api/v1/image/assets/TEMP/4f1bc4aa87feedac391addf4140f559116f593e7?width=365',
   },
@@ -26,7 +26,7 @@ const STORY_CARDS = [
     name: 'Vitamin C Complex',
     price: '$39',
     featured: true,
-    video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+    video: 'https://assets.mixkit.co/videos/805/805-360.mp4',
     poster:
       'https://api.builder.io/api/v1/image/assets/TEMP/ea554342ca51618da47c8915f921ec8e0ae829ea?width=456',
   },
@@ -35,7 +35,7 @@ const STORY_CARDS = [
     handle: '@mike.wellness',
     name: 'Night Repair Oil',
     price: '$55',
-    video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4',
+    video: 'https://assets.mixkit.co/videos/50641/50641-360.mp4',
     poster:
       'https://api.builder.io/api/v1/image/assets/TEMP/81081b05b47bb9e04127fee6b1e6b83655ed48a4?width=365',
   },
@@ -44,7 +44,7 @@ const STORY_CARDS = [
     handle: '@jen_glowing',
     name: 'Peptide Eye Cream',
     price: '$44',
-    video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+    video: 'https://assets.mixkit.co/videos/49381/49381-360.mp4',
     poster:
       'https://api.builder.io/api/v1/image/assets/TEMP/2da765725a9eccd88560ffe02240d598a4c1bce7?width=365',
   },
@@ -61,6 +61,7 @@ const AD_CARDS = [
     id: 'daily-glow-serum',
     name: 'Daily Glow Serum',
     quote: '"My skin literally glows now."',
+    video: 'https://assets.mixkit.co/videos/44541/44541-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/88dd484ad04143ed5f451673d57578462f4984c7?width=376',
   },
@@ -68,6 +69,7 @@ const AD_CARDS = [
     id: 'hydro-boost-cream',
     name: 'Hydro Boost Cream',
     quote: '"Completely changed my routine."',
+    video: 'https://assets.mixkit.co/videos/809/809-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/27f166e6f1eaad2b6e5d9406f17f38dc0d7ce565?width=376',
   },
@@ -75,6 +77,7 @@ const AD_CARDS = [
     id: 'vitamin-c-complex',
     name: 'Vitamin C Complex',
     quote: '"Results in just two weeks — wow."',
+    video: 'https://assets.mixkit.co/videos/805/805-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/8d06ae4202789440b3f158d88c995358f8307f99?width=376',
   },
@@ -82,6 +85,7 @@ const AD_CARDS = [
     id: 'night-repair-oil',
     name: 'Night Repair Oil',
     quote: '"Best investment I\'ve ever made."',
+    video: 'https://assets.mixkit.co/videos/50641/50641-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/31223782d29917f3ca83acb793a17cb5077f7f52?width=376',
   },
@@ -89,6 +93,7 @@ const AD_CARDS = [
     id: 'peptide-eye-cream',
     name: 'Peptide Eye Cream',
     quote: '"I\'m completely obsessed. 10/10."',
+    video: 'https://assets.mixkit.co/videos/49381/49381-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/6b3b7fe52a172b4eda9c0eb4bca5f00b74deea38?width=376',
   },
@@ -96,6 +101,7 @@ const AD_CARDS = [
     id: 'radiance-night-mask',
     name: 'Radiance Night Mask',
     quote: '"Wakes my skin up like nothing else."',
+    video: 'https://assets.mixkit.co/videos/52055/52055-360.mp4',
     image:
       'https://api.builder.io/api/v1/image/assets/TEMP/6d5ef1a6c59af17ce5b32fec10f6e55b7ac7dded?width=376',
   },
@@ -146,6 +152,24 @@ function MuteIcon() {
   )
 }
 
+function UnmuteIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+      <path
+        d="M5.95837 2.70837L3.25004 4.87504H1.08337V8.12504H3.25004L5.95837 10.2917V2.70837Z"
+        stroke="#F9F0E4"
+        strokeWidth="1.08333"
+      />
+      <path
+        d="M8.66663 4.33337C9.35837 5.02087 9.35837 7.97921 8.66663 8.66671M10.4166 2.58337C11.9166 4.08337 11.9166 8.91671 10.4166 10.4167"
+        stroke="#F9F0E4"
+        strokeWidth="1.08333"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 function ChevronIcon({ direction }) {
   const d = direction === 'left' ? 'M10 12L6 8L10 4' : 'M6 12L10 8L6 4'
   return (
@@ -155,12 +179,78 @@ function ChevronIcon({ direction }) {
   )
 }
 
+const WORKFLOW_PREVIEW_ITEMS = [
+  {
+    type: 'video',
+    src: 'https://assets.mixkit.co/videos/44541/44541-360.mp4',
+  },
+  {
+    type: 'image',
+    src: 'https://api.builder.io/api/v1/image/assets/TEMP/6886f5ec12ddcbf4b570040c862ce7ec8b89b685?width=223',
+  },
+  {
+    type: 'video',
+    src: 'https://assets.mixkit.co/videos/805/805-360.mp4',
+  },
+]
+
+function WorkflowPreview() {
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % WORKFLOW_PREVIEW_ITEMS.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const activeItem = WORKFLOW_PREVIEW_ITEMS[activeIndex]
+
+  return (
+    <>
+      {activeItem.type === 'video' ? (
+        <video
+          key={activeItem.src}
+          className="diagram-media"
+          src={activeItem.src}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+        />
+      ) : (
+        <img
+          key={activeItem.src}
+          className="diagram-media"
+          src={activeItem.src}
+          alt=""
+          loading="lazy"
+        />
+      )}
+      {activeItem.type === 'video' ? (
+        <span className="diagram-play">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M8.92994 4.22998C9.23502 4.63675 9.39994 5.13151 9.39994 5.63998C9.39994 6.14845 9.23502 6.6432 8.92994 7.04998M5.16994 2.34998L2.81994 4.22998H0.939941V7.04998H2.81994L5.16994 8.92998V2.34998Z"
+              stroke="#F9F0E4"
+              strokeWidth="0.94"
+            />
+          </svg>
+        </span>
+      ) : null}
+    </>
+  )
+}
+
 function App() {
   const carouselRef = useRef(null)
   const heroRef = useRef(null)
   const [isHeroVisible, setIsHeroVisible] = useState(false)
   const [isStoryExpanded, setIsStoryExpanded] = useState(false)
   const [hoveredCard, setHoveredCard] = useState(null)
+  const adVideoRefs = useRef([])
+  const [unmutedAds, setUnmutedAds] = useState(() => new Set())
 
   useEffect(() => {
     const heroSection = heroRef.current
@@ -186,6 +276,24 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (!isHeroVisible || !heroRef.current) return
+    const videos = heroRef.current.querySelectorAll('.story-card video')
+    videos.forEach((video) => {
+      video.muted = true
+      video.playsInline = true
+      const tryPlay = () => {
+        const promise = video.play()
+        if (promise && promise.catch) promise.catch(() => {})
+      }
+      if (video.readyState >= 2) {
+        tryPlay()
+      } else {
+        video.addEventListener('loadeddata', tryPlay, { once: true })
+      }
+    })
+  }, [isHeroVisible])
+
+  useEffect(() => {
     if (!isStoryExpanded || !heroRef.current) return
     const videos = heroRef.current.querySelectorAll('.story-card video')
     videos.forEach((video) => {
@@ -194,6 +302,28 @@ function App() {
       if (promise && promise.catch) promise.catch(() => {})
     })
   }, [isStoryExpanded])
+
+  useEffect(() => {
+    adVideoRefs.current.forEach((video) => {
+      if (!video) return
+      const promise = video.play()
+      if (promise && promise.catch) promise.catch(() => {})
+    })
+  }, [])
+
+  const toggleAdMute = (index) => {
+    setUnmutedAds((prev) => {
+      const next = new Set(prev)
+      if (next.has(index)) {
+        next.delete(index)
+      } else {
+        next.add(index)
+      }
+      const video = adVideoRefs.current[index]
+      if (video) video.muted = next.has(index) ? false : true
+      return next
+    })
+  }
 
   const scrollCarousel = (direction) => {
     const track = carouselRef.current
@@ -280,17 +410,10 @@ function App() {
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="auto"
               />
               <div className="story-card-gradient" />
               <span className="story-handle">{story.handle}</span>
-              {story.featured ? (
-                <span className="story-play" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M5.33337 3.33334V12.6667L12.6667 8L5.33337 3.33334Z" fill="#F9F0E4" />
-                  </svg>
-                </span>
-              ) : null}
               <div className="story-info">
                 <p className="story-name">{story.name}</p>
                 <p className="story-price">{story.price}</p>
@@ -335,46 +458,50 @@ function App() {
           </div>
 
           <div className="workflow-diagram">
-            <div className="diagram-node diagram-node--source">
-              <img
-                src="https://api.builder.io/api/v1/image/assets/TEMP/5ea38b0d4394a75c507f6deee4e2c3b6cb351667?width=316"
-                alt=""
-                loading="lazy"
-              />
-              <span className="diagram-play">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <div className="wf-grid" aria-hidden="true" />
+            <div className="workflow-diagram-canvas">
+              <svg className="wf-svg" viewBox="0 0 1000 420" preserveAspectRatio="none" fill="none">
+                <path className="wf-conn wf-conn-1" d="M195,150 C260,150 260,230 295,230" pathLength="1" />
+                <path className="wf-conn wf-conn-2" d="M365,230 C440,230 440,320 532,320" pathLength="1" />
+                <path className="wf-conn wf-conn-3" d="M628,320 C720,320 720,150 805,150" pathLength="1" />
+                <circle className="wf-dot wf-dot-1" r="5" />
+                <circle className="wf-dot wf-dot-2" r="5" />
+                <circle className="wf-dot wf-dot-3" r="5" />
+              </svg>
+
+              <div className="diagram-node diagram-node--source wf-node-1" style={{ left: '13%', top: '35.7%' }}>
+                <WorkflowPreview />
+              </div>
+
+              <div
+                className="diagram-node diagram-node--assistant wf-node-2"
+                style={{ left: '33%', top: '54.8%' }}
+              >
+                <svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true">
                   <path
-                    d="M8.92994 4.22998C9.23502 4.63675 9.39994 5.13151 9.39994 5.63998C9.39994 6.14845 9.23502 6.6432 8.92994 7.04998M5.16994 2.34998L2.81994 4.22998H0.939941V7.04998H2.81994L5.16994 8.92998V2.34998Z"
-                    stroke="#F9F0E4"
-                    strokeWidth="0.94"
+                    d="M12.2199 2.03668L14.0529 8.35035L20.3666 10.1833L14.0529 12.0163L12.2199 18.33L10.3869 12.0163L4.07324 10.1833L10.3869 8.35035L12.2199 2.03668Z"
+                    fill="#F59E0B"
                   />
                 </svg>
-              </span>
-            </div>
-            <span className="diagram-line" aria-hidden="true" />
-            <div className="diagram-node diagram-node--assistant">
-              <svg width="25" height="25" viewBox="0 0 25 25" fill="none" aria-hidden="true">
-                <path
-                  d="M12.2199 2.03668L14.0529 8.35035L20.3666 10.1833L14.0529 12.0163L12.2199 18.33L10.3869 12.0163L4.07324 10.1833L10.3869 8.35035L12.2199 2.03668Z"
-                  fill="#F59E0B"
+                <span className="diagram-node-label">Assistant</span>
+              </div>
+
+              <div className="diagram-node diagram-node--render wf-node-3" style={{ left: '58%', top: '76.2%' }}>
+                <img
+                  src="https://api.builder.io/api/v1/image/assets/TEMP/6886f5ec12ddcbf4b570040c862ce7ec8b89b685?width=223"
+                  alt=""
+                  loading="lazy"
                 />
-              </svg>
-              <span className="diagram-node-label">Assistant</span>
-            </div>
-            <div className="diagram-node diagram-node--render">
-              <img
-                src="https://api.builder.io/api/v1/image/assets/TEMP/6886f5ec12ddcbf4b570040c862ce7ec8b89b685?width=223"
-                alt=""
-                loading="lazy"
-              />
-            </div>
-            <div className="diagram-node diagram-node--output">
-              <img
-                src="https://api.builder.io/api/v1/image/assets/TEMP/a8901950e94b39ec40a39aa3668bb000f255a952?width=268"
-                alt=""
-                loading="lazy"
-              />
-              <span className="diagram-play diagram-play--output" />
+              </div>
+
+              <div className="diagram-node diagram-node--output wf-node-4" style={{ left: '86%', top: '35.7%' }}>
+                <img
+                  src="https://api.builder.io/api/v1/image/assets/TEMP/a8901950e94b39ec40a39aa3668bb000f255a952?width=268"
+                  alt=""
+                  loading="lazy"
+                />
+                <span className="diagram-play diagram-play--output" />
+              </div>
             </div>
           </div>
         </div>
@@ -412,14 +539,26 @@ function App() {
           <ul className="carousel-track" ref={carouselRef}>
             {AD_CARDS.map((ad, index) => (
               <li className="ad-card" key={ad.id}>
-                <img src={ad.image} alt="" loading="lazy" />
+                <video
+                  ref={(el) => {
+                    adVideoRefs.current[index] = el
+                  }}
+                  src={ad.video}
+                  poster={ad.image}
+                  autoPlay
+                  loop
+                  muted={!unmutedAds.has(index)}
+                  playsInline
+                  preload="metadata"
+                />
                 <div className="ad-card-gradient" />
                 <button
                   type="button"
                   className="ad-card-mute"
-                  aria-label={`Unmute ${ad.name} video`}
+                  aria-label={`${unmutedAds.has(index) ? 'Mute' : 'Unmute'} ${ad.name} video`}
+                  onClick={() => toggleAdMute(index)}
                 >
-                  <MuteIcon />
+                  {unmutedAds.has(index) ? <UnmuteIcon /> : <MuteIcon />}
                 </button>
                 <div className="ad-card-info">
                   <p className="ad-card-name">{ad.name}</p>
