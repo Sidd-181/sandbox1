@@ -325,27 +325,104 @@
   flex: 1 1 auto;
   min-width: 0;
   height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 20px;
 }
 
-.diagram-line {
+.wf-grid {
   position: absolute;
-  top: 50%;
-  left: 15%;
-  width: 25%;
-  height: 1px;
-  background: rgba(249, 240, 228, 0.35);
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(249, 240, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 240, 228, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 40%, transparent 92%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 40%, transparent 92%);
+}
+
+.workflow-diagram-canvas {
+  position: absolute;
+  inset: 0;
+  animation: wf-canvas 5900ms cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.wf-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wf-conn {
+  stroke: rgba(245, 158, 11, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation-duration: 5900ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.wf-conn-1 {
+  animation-name: wf-conn-1;
+}
+.wf-conn-2 {
+  animation-name: wf-conn-2;
+}
+.wf-conn-3 {
+  animation-name: wf-conn-3;
+}
+
+.wf-dot {
+  fill: #f59e0b;
+  filter: drop-shadow(0 0 6px #f59e0b) drop-shadow(0 0 2px #f59e0b);
+  opacity: 0;
+  offset-rotate: 0deg;
+  animation-duration: 5900ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.wf-dot-1 {
+  offset-path: path('M195,150 C260,150 260,230 295,230');
+  animation-name: wf-dot-1;
+}
+.wf-dot-2 {
+  offset-path: path('M365,230 C440,230 440,320 532,320');
+  animation-name: wf-dot-2;
+}
+.wf-dot-3 {
+  offset-path: path('M628,320 C720,320 720,150 805,150');
+  animation-name: wf-dot-3;
 }
 
 .diagram-node {
-  position: relative;
+  position: absolute;
   border-radius: 16px;
   border: 1px solid rgba(249, 240, 228, 0.12);
   background: var(--panel-card);
   box-shadow: 0 16px 36px 0 rgba(0, 0, 0, 0.45);
   overflow: hidden;
+  animation-duration: 5900ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.wf-node-1 {
+  animation-name: wf-node-1;
+}
+.wf-node-2 {
+  animation-name: wf-node-2;
+}
+.wf-node-3 {
+  animation-name: wf-node-3;
+}
+.wf-node-4 {
+  animation-name: wf-node-4;
 }
 
 .diagram-node img,
@@ -374,17 +451,17 @@
 .diagram-node--source {
   width: 130px;
   height: 190px;
-  align-self: flex-start;
+  margin: -95px 0 0 -65px;
 }
 
 .diagram-node--assistant {
   width: 70px;
   height: 70px;
+  margin: -35px 0 0 -35px;
   background: #181818;
   display: flex;
   align-items: center;
   justify-content: center;
-  align-self: center;
 }
 
 .diagram-node-label {
@@ -402,14 +479,14 @@
 .diagram-node--render {
   width: 95px;
   height: 120px;
+  margin: -60px 0 0 -47px;
   background: #f4efe8;
-  align-self: flex-end;
 }
 
 .diagram-node--output {
   width: 110px;
   height: 160px;
-  align-self: flex-start;
+  margin: -80px 0 0 -55px;
 }
 
 .diagram-play {
@@ -424,6 +501,284 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Canvas: gradual zoom-out + light drift, then hold, then fade */
+@keyframes wf-canvas {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 1;
+  }
+  48.1% {
+    transform: scale(0.94) translate(3px, -2px);
+    opacity: 1;
+  }
+  85.4% {
+    transform: scale(0.86) translate(7px, -5px);
+    opacity: 1;
+  }
+  94.7% {
+    transform: scale(0.83) translate(7px, -5px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0;
+  }
+}
+
+/* Node entrances (staggered ~730ms apart) + shared hold/fade tail */
+@keyframes wf-node-1 {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+  11% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  85.4% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  94.7% {
+    opacity: 0;
+    transform: scale(0.92) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+}
+
+@keyframes wf-node-2 {
+  0%,
+  12.4% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+  23.4% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  85.4% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  94.7% {
+    opacity: 0;
+    transform: scale(0.92) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+}
+
+@keyframes wf-node-3 {
+  0%,
+  24.7% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+  35.8% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  85.4% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  94.7% {
+    opacity: 0;
+    transform: scale(0.92) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+}
+
+@keyframes wf-node-4 {
+  0%,
+  37.1% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+  48.1% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  85.4% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  94.7% {
+    opacity: 0;
+    transform: scale(0.92) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(6px);
+  }
+}
+
+/* Connections: self-draw left to right via stroke-dashoffset (pathLength=1) */
+@keyframes wf-conn-1 {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  16.9% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85.4% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94.7% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes wf-conn-2 {
+  0%,
+  12.4% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  29.3% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85.4% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94.7% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes wf-conn-3 {
+  0%,
+  24.7% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  41.7% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85.4% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94.7% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+/* Glowing dots traveling along each connection while it draws */
+@keyframes wf-dot-1 {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  16.9% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  21% {
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes wf-dot-2 {
+  0%,
+  12.4% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  14.4% {
+    opacity: 1;
+  }
+  29.3% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  33.3% {
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes wf-dot-3 {
+  0%,
+  24.7% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  26.7% {
+    opacity: 1;
+  }
+  41.7% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  45.7% {
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-diagram-canvas,
+  .wf-conn,
+  .wf-dot,
+  .diagram-node {
+    animation: none !important;
+  }
+  .diagram-node {
+    opacity: 1;
+    transform: none;
+  }
+  .wf-conn {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .wf-dot {
+    opacity: 0;
+  }
 }
 
 .stats {
@@ -776,485 +1131,16 @@
   .diagram-node--source {
     width: 90px;
     height: 130px;
+    margin: -65px 0 0 -45px;
   }
   .diagram-node--render {
     width: 65px;
     height: 84px;
+    margin: -42px 0 0 -33px;
   }
   .diagram-node--output {
     width: 80px;
     height: 110px;
-  }
-}
-
-/* ============================= */
-/* Node-flow infinite animation  */
-/* ============================= */
-
-.node-flow {
-  padding-top: 40px;
-  padding-bottom: 40px;
-}
-
-.node-flow-title {
-  margin: 0 0 14px;
-  font-family: 'Times New Roman', Georgia, serif;
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 400;
-  letter-spacing: -0.5px;
-  color: var(--ink);
-}
-
-.node-flow-title em {
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.node-flow-desc {
-  margin: 0 0 36px;
-  max-width: 480px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-
-.node-flow-stage {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid rgba(249, 240, 228, 0.08);
-  box-shadow: 0 30px 80px 0 rgba(22, 20, 18, 0.25);
-}
-
-.node-flow-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(249, 240, 228, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(249, 240, 228, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 40%, transparent 90%);
-  mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 40%, transparent 90%);
-}
-
-.node-flow-canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 960 / 260;
-  max-height: 420px;
-  margin: 0 auto;
-  animation: nf-canvas 5900ms cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-@media (min-width: 720px) {
-  .node-flow-canvas {
-    aspect-ratio: 960 / 300;
-  }
-}
-
-.nf-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.nf-conn {
-  stroke: rgba(245, 158, 11, 0.55);
-  stroke-width: 2;
-  stroke-linecap: round;
-  fill: none;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  animation-duration: 5900ms;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.nf-conn-1 {
-  animation-name: nf-conn-1;
-}
-.nf-conn-2 {
-  animation-name: nf-conn-2;
-}
-.nf-conn-3 {
-  animation-name: nf-conn-3;
-}
-
-.nf-dot {
-  fill: #f59e0b;
-  filter: drop-shadow(0 0 6px #f59e0b) drop-shadow(0 0 2px #f59e0b);
-  opacity: 0;
-  offset-rotate: 0deg;
-  animation-duration: 5900ms;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.nf-dot-1 {
-  offset-path: path('M130,170 C220,170 220,90 310,90');
-  animation-name: nf-dot-1;
-}
-.nf-dot-2 {
-  offset-path: path('M390,90 C480,90 480,170 570,170');
-  animation-name: nf-dot-2;
-}
-.nf-dot-3 {
-  offset-path: path('M650,170 C740,170 740,90 830,90');
-  animation-name: nf-dot-3;
-}
-
-.nf-node {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  transform: translate(-50%, -50%) scale(0.8);
-  opacity: 0;
-  animation-duration: 5900ms;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.nf-node-1 {
-  animation-name: nf-node-1;
-}
-.nf-node-2 {
-  animation-name: nf-node-2;
-}
-.nf-node-3 {
-  animation-name: nf-node-3;
-}
-.nf-node-4 {
-  animation-name: nf-node-4;
-}
-
-.nf-node-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #1c1a17, #0d0d0d);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  box-shadow:
-    0 0 0 rgba(245, 158, 11, 0),
-    0 10px 26px rgba(0, 0, 0, 0.45);
-}
-
-.nf-node-label {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-top: 12px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--cream-soft);
-}
-
-/* Canvas: gradual zoom-out + light drift, then hold, then fade */
-@keyframes nf-canvas {
-  0% {
-    transform: scale(1) translate(0, 0);
-    opacity: 1;
-  }
-  48.1% {
-    transform: scale(0.94) translate(3px, -2px);
-    opacity: 1;
-  }
-  85.4% {
-    transform: scale(0.86) translate(7px, -5px);
-    opacity: 1;
-  }
-  94.7% {
-    transform: scale(0.83) translate(7px, -5px);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1) translate(0, 0);
-    opacity: 0;
-  }
-}
-
-/* Node entrances (staggered ~730ms apart) + shared hold/fade tail */
-@keyframes nf-node-1 {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-  11% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  85.4% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  94.7% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-}
-
-@keyframes nf-node-2 {
-  0%,
-  12.4% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-  23.4% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  85.4% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  94.7% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-}
-
-@keyframes nf-node-3 {
-  0%,
-  24.7% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-  35.8% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  85.4% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  94.7% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-}
-
-@keyframes nf-node-4 {
-  0%,
-  37.1% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-  48.1% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  85.4% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
-  }
-  94.7% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.8) translateY(6px);
-  }
-}
-
-/* Connections: self-draw left to right via stroke-dashoffset (pathLength=1) */
-@keyframes nf-conn-1 {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  16.9% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  85.4% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  94.7% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-  100% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-}
-
-@keyframes nf-conn-2 {
-  0%,
-  12.4% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  29.3% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  85.4% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  94.7% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-  100% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-}
-
-@keyframes nf-conn-3 {
-  0%,
-  24.7% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  41.7% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  85.4% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  94.7% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-  100% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-}
-
-/* Glowing dots traveling along each connection while it draws */
-@keyframes nf-dot-1 {
-  0% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  2% {
-    opacity: 1;
-  }
-  16.9% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  21% {
-    opacity: 0;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes nf-dot-2 {
-  0%,
-  12.4% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  14.4% {
-    opacity: 1;
-  }
-  29.3% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  33.3% {
-    opacity: 0;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes nf-dot-3 {
-  0%,
-  24.7% {
-    offset-distance: 0%;
-    opacity: 0;
-  }
-  26.7% {
-    opacity: 1;
-  }
-  41.7% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  45.7% {
-    opacity: 0;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .node-flow-canvas,
-  .nf-conn,
-  .nf-dot,
-  .nf-node {
-    animation: none !important;
-  }
-  .nf-node {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  .nf-conn {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  .nf-dot {
-    opacity: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .node-flow-stage {
-    border-radius: 18px;
-  }
-  .nf-node {
-    width: 48px;
-    height: 48px;
-  }
-  .nf-node-icon {
-    width: 48px;
-    height: 48px;
-  }
-  .nf-node-icon svg {
-    width: 16px;
-    height: 16px;
-  }
-  .nf-node-label {
-    font-size: 9px;
-    letter-spacing: 0.8px;
-    margin-top: 8px;
+    margin: -55px 0 0 -40px;
   }
 }
