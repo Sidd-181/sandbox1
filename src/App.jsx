@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Routes, Route, useNavigate } from 'react-router-dom'
 import './App.css'
+import SignUp from './pages/SignUp'
 
 const STORY_CARDS = [
   {
@@ -243,7 +245,8 @@ function WorkflowPreview() {
   )
 }
 
-function App() {
+function Home() {
+  const navigate = useNavigate()
   const carouselRef = useRef(null)
   const heroRef = useRef(null)
   const [isHeroVisible, setIsHeroVisible] = useState(false)
@@ -449,7 +452,7 @@ function App() {
               Bring all your tools and ad workflows into one infinite canvas to create, test and
               scale ads faster as a team.
             </p>
-            <button type="button" className="workflow-btn">
+            <button type="button" className="workflow-btn" onClick={() => navigate('/signup')}>
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
                 <path d="M7.5 1.25V13.75M1.25 7.5H13.75" stroke="#111111" strokeWidth="1.25" />
               </svg>
@@ -615,6 +618,15 @@ function App() {
         </div>
       </section>
     </main>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/signup" element={<SignUp />} />
+    </Routes>
   )
 }
 
