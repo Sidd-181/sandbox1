@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Routes, Route, useNavigate } from 'react-router-dom'
+import { Routes, Route, useNavigate, useLocation, Link } from 'react-router-dom'
+import { SignedIn, SignedOut, useUser, useClerk } from '@clerk/clerk-react'
 import './App.css'
 import SignUp from './pages/SignUp'
 import SignIn from './pages/SignIn'
