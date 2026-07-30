@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Routes, Route, useNavigate } from 'react-router-dom'
 import './App.css'
 import SignUp from './pages/SignUp'
+import SignIn from './pages/SignIn'
+import SsoCallback from './pages/SsoCallback'
 
 const STORY_CARDS = [
   {
@@ -626,6 +628,8 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/signup" element={<SignUp />} />
+      <Route path="/signin" element={<SignIn />} />
+      <Route path="/sso-callback" element={<SsoCallback />} />
     </Routes>
   )
 }

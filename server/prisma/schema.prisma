@@ -1,0 +1,69 @@
+// Prisma schema — MongoDB via Prisma's Mongo connector.
+// Run `npm run prisma:generate` after any change, and `npm run prisma:push`
+// to sync these models to your MongoDB database (no migration files with Mongo).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// One row per Clerk user. Created/updated by the Clerk webhook
+// (server/src/routes/webhook.routes.js), never written to directly by clients.
+model User {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  clerkId     String   @unique
+  email       String   @unique
+  name        String?
+  imageUrl    String?
+  campaigns   Campaign[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// An "AI ad" project a user is building (matches the marketing copy on the
+// landing page: "Create your workflow" / ready-to-run ad cards).
+model Campaign {
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  status      CampaignStatus @default(DRAFT)
+  owner       User          @relation(fields: [ownerId], references: [id])
+  ownerId     String        @db.ObjectId
+  assets      MediaAsset[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([ownerId])
+}
+
+enum CampaignStatus {
+  DRAFT
+  PROCESSING
+  READY
+  FAILED
+}
+
+// A single uploaded or generated media file, stored in Cloudinary.
+// `publicId` is the Cloudinary public_id, used for later transformations/deletion.
+model MediaAsset {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  campaign    Campaign  @relation(fields: [campaignId], references: [id])
+  campaignId  String    @db.ObjectId
+  type        AssetType
+  url         String
+  publicId    String
+  width       Int?
+  height      Int?
+  durationSec Float?
+  createdAt   DateTime  @default(now())
+
+  @@index([campaignId])
+}
+
+enum AssetType {
+  IMAGE
+  VIDEO
+}
